@@ -1,19 +1,16 @@
 import { esc, formatINR } from '../models/store.js';
-
 export function renderMerchantView(state) {
-  const m = state.merchantData?.merchant;
-  const tasks = state.merchantData?.tasks;
-  const tab = state.merchantTab || 'tasks';
-
-  if (!m) {
-    return `<div class="card muted">Sign in as a merchant owner or catalogue manager (e.g. <code>ashok@sahyadri.in</code> or <code>pallavi@sahyadri.in</code>) to view the Merchant Portal.</div>`;
-  }
-
-  let content = '';
-  if (tab === 'tasks') {
-    const orders = state.orders || [];
-    const rel = m.reliability;
-    content = `
+    const m = state.merchantData?.merchant;
+    const tasks = state.merchantData?.tasks;
+    const tab = state.merchantTab || 'tasks';
+    if (!m) {
+        return `<div class="card muted">Sign in as a merchant owner or catalogue manager (e.g. <code>ashok@sahyadri.in</code> or <code>pallavi@sahyadri.in</code>) to view the Merchant Portal.</div>`;
+    }
+    let content = '';
+    if (tab === 'tasks') {
+        const orders = state.orders || [];
+        const rel = m.reliability;
+        content = `
       <h2 style="margin-top:0">Good morning. Tasks for ${esc(m.trade_name)}</h2>
       <div class="grid-3" style="margin-bottom:1rem">
         <div class="card">
@@ -68,10 +65,11 @@ export function renderMerchantView(state) {
         </table>
       </div>
     `;
-  } else if (tab === 'feeds') {
-    const feeds = state.feedsData || [];
-    const f = feeds[0];
-    content = `
+    }
+    else if (tab === 'feeds') {
+        const feeds = state.feedsData || [];
+        const f = feeds[0];
+        content = `
       <div class="row-between" style="margin-bottom:0.75rem">
         <h2 style="margin:0">${f ? esc(f.name) : 'Product Feeds'}</h2>
         ${f ? `<span class="badge badge-green">${esc(f.status)}, every ${f.schedule_hours} hours</span>` : ''}
@@ -102,7 +100,7 @@ KET-15L,Steel Kettle 1.5 L,Kettles,Steel,-899,8,411001-411062,2026-12-20T09:00:0
             <tbody>
               ${(f.runs || []).map((r) => `
                 <tr>
-                  <td>${esc(r.created_at.slice(0, 16).replace('T', ' '))}</td>
+                  <td>${esc(String(r.created_at).slice(0, 16).replace('T', ' '))}</td>
                   <td>${r.rows}</td>
                   <td>${r.accepted}</td>
                   <td>${r.changed}</td>
@@ -116,9 +114,10 @@ KET-15L,Steel Kettle 1.5 L,Kettles,Steel,-899,8,411001-411062,2026-12-20T09:00:0
         </div>
       ` : `<div class="card muted">No feeds configured.</div>`}
     `;
-  } else if (tab === 'products') {
-    const prods = state.merchantProducts || [];
-    content = `
+    }
+    else if (tab === 'products') {
+        const prods = state.merchantProducts || [];
+        content = `
       <h2 style="margin-top:0">Products &amp; Offers</h2>
       <div class="card">
         <table>
@@ -138,9 +137,10 @@ KET-15L,Steel Kettle 1.5 L,Kettles,Steel,-899,8,411001-411062,2026-12-20T09:00:0
         </table>
       </div>
     `;
-  } else if (tab === 'returns') {
-    const rets = state.merchantReturns || [];
-    content = `
+    }
+    else if (tab === 'returns') {
+        const rets = state.merchantReturns || [];
+        content = `
       <h2 style="margin-top:0">Customer Returns</h2>
       ${rets.length === 0 ? `<div class="card muted">No open returns.</div>` : rets.map((r) => `
         <div class="card row-between">
@@ -157,8 +157,9 @@ KET-15L,Steel Kettle 1.5 L,Kettles,Steel,-899,8,411001-411062,2026-12-20T09:00:0
         </div>
       `).join('')}
     `;
-  } else if (tab === 'settings') {
-    content = `
+    }
+    else if (tab === 'settings') {
+        content = `
       <h2 style="margin-top:0">Settings &amp; Delivery Rules</h2>
       <div class="card">
         <div class="row-between">
@@ -183,9 +184,8 @@ KET-15L,Steel Kettle 1.5 L,Kettles,Steel,-899,8,411001-411062,2026-12-20T09:00:0
         </table>
       </div>
     `;
-  }
-
-  return `
+    }
+    return `
     <div class="portal-shell">
       <aside class="sidebar">
         <button class="m-tab-btn ${tab === 'tasks' ? 'active' : ''}" data-mtab="tasks">Tasks &amp; Orders</button>

@@ -1,17 +1,14 @@
 import { esc } from '../models/store.js';
-
 export function renderOpsView(state) {
-  const isOp = (state.user?.roles || []).includes('platform_operator');
-  if (!isOp) {
-    return `<div class="card muted">Sign in as a Platform Operator (<code>rohini@shopsherpa.in</code>) to access Trust &amp; Safety Operations.</div>`;
-  }
-
-  const tab = state.opsTab || 'merchants';
-  let content = '';
-
-  if (tab === 'merchants') {
-    const list = state.opsMerchants || [];
-    content = `
+    const isOp = (state.user?.roles || []).includes('platform_operator');
+    if (!isOp) {
+        return `<div class="card muted">Sign in as a Platform Operator (<code>rohini@shopsherpa.in</code>) to access Trust &amp; Safety Operations.</div>`;
+    }
+    const tab = state.opsTab || 'merchants';
+    let content = '';
+    if (tab === 'merchants') {
+        const list = state.opsMerchants || [];
+        content = `
       <h2 style="margin-top:0">Merchant Onboarding &amp; Status</h2>
       <div class="card">
         <table>
@@ -33,9 +30,10 @@ export function renderOpsView(state) {
         </table>
       </div>
     `;
-  } else if (tab === 'joins') {
-    const joins = state.opsJoins || [];
-    content = `
+    }
+    else if (tab === 'joins') {
+        const joins = state.opsJoins || [];
+        content = `
       <h2 style="margin-top:0">Product Join Queue (70–89 points)</h2>
       ${joins.length === 0 ? `<div class="card muted">Queue is empty.</div>` : joins.map((j) => `
         <div class="card row-between">
@@ -50,9 +48,10 @@ export function renderOpsView(state) {
         </div>
       `).join('')}
     `;
-  } else if (tab === 'agents') {
-    const agents = state.opsAgents || [];
-    content = `
+    }
+    else if (tab === 'agents') {
+        const agents = state.opsAgents || [];
+        content = `
       <h2 style="margin-top:0">Agents in the last 24 hours</h2>
       <div class="card">
         <table>
@@ -74,9 +73,10 @@ export function renderOpsView(state) {
         </table>
       </div>
     `;
-  } else if (tab === 'audit') {
-    const events = state.opsAudit || [];
-    content = `
+    }
+    else if (tab === 'audit') {
+        const events = state.opsAudit || [];
+        content = `
       <h2 style="margin-top:0">Immutable Audit History</h2>
       <div class="card">
         <table>
@@ -84,8 +84,8 @@ export function renderOpsView(state) {
           <tbody>
             ${events.map((e) => `
               <tr>
-                <td class="mono">${esc(e.occurred_at.slice(0, 19).replace('T', ' '))}</td>
-                <td class="mono">${esc(e.actor_id.slice(0, 12))}</td>
+                <td class="mono">${esc(String(e.occurred_at).slice(0, 19).replace('T', ' '))}</td>
+                <td class="mono">${esc(String(e.actor_id).slice(0, 12))}</td>
                 <td><strong>${esc(e.action)}</strong></td>
                 <td>${esc(e.object_type)}</td>
                 <td class="mono">${esc(e.request_id)}</td>
@@ -95,9 +95,8 @@ export function renderOpsView(state) {
         </table>
       </div>
     `;
-  }
-
-  return `
+    }
+    return `
     <div class="portal-shell">
       <aside class="sidebar">
         <button class="o-tab-btn ${tab === 'merchants' ? 'active' : ''}" data-otab="merchants">Merchants</button>

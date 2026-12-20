@@ -1,10 +1,8 @@
 import { esc, formatINR } from '../models/store.js';
-
 export function renderAgentsView(state) {
-  const profiles = state.profiles || [];
-  const apps = state.apps || [];
-
-  return `
+    const profiles = state.profiles || [];
+    const apps = state.apps || [];
+    return `
     <div class="row-between" style="margin-bottom:1rem">
       <div>
         <h2 style="margin:0">Agents that may act for you</h2>
@@ -36,7 +34,7 @@ export function renderAgentsView(state) {
           <input type="date" name="expires_at" value="2027-02-28">
         </div>
         <div style="grid-column:1 / -1">
-          <button type="submit" class="btn btn-primary">Confirm consent & generate token</button>
+          <button type="submit" class="btn btn-primary">Confirm consent &amp; generate token</button>
         </div>
       </form>
     </div>
@@ -44,8 +42,8 @@ export function renderAgentsView(state) {
     ${profiles.length === 0 ? `<div class="card muted">No agent is connected. You can shop without one.</div>` : ''}
 
     ${profiles.map((p) => {
-      const pct = Math.min(100, Math.round((p.used_and_open / p.monthly_limit) * 100));
-      return `
+        const pct = Math.min(100, Math.round((p.used_and_open / p.monthly_limit) * 100));
+        return `
         <div class="card">
           <div class="row-between">
             <div>

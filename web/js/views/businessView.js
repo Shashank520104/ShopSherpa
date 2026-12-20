@@ -1,23 +1,20 @@
 import { esc, formatINR } from '../models/store.js';
-
 export function renderBusinessView(state) {
-  const roles = state.user?.roles || [];
-  const isSupplier = roles.includes('supplier_user');
-  const isB2b = roles.includes('business_requester') || roles.includes('purchase_approver');
-
-  if (!state.user || (!isB2b && !isSupplier)) {
-    return `<div class="card muted">Sign in as a business requester (<code>imtiaz@trimurti.in</code>), purchase approver (<code>shalini@trimurti.in</code>), or supplier to access B2B Sourcing.</div>`;
-  }
-
-  if (isSupplier) {
-    const rfqs = state.rfqs || [];
-    return `
+    const roles = state.user?.roles || [];
+    const isSupplier = roles.includes('supplier_user');
+    const isB2b = roles.includes('business_requester') || roles.includes('purchase_approver');
+    if (!state.user || (!isB2b && !isSupplier)) {
+        return `<div class="card muted">Sign in as a business requester (<code>imtiaz@trimurti.in</code>), purchase approver (<code>shalini@trimurti.in</code>), or supplier to access B2B Sourcing.</div>`;
+    }
+    if (isSupplier) {
+        const rfqs = state.rfqs || [];
+        return `
       <h2 style="margin-top:0">Supplier Inbox — Invited RFQs</h2>
       ${rfqs.map((r) => `
         <div class="card">
           <div class="row-between">
             <div><strong class="mono">${esc(r.rfq_no)}</strong> — ${esc(r.title)} (${r.quantity} ${esc(r.unit)})</div>
-            <span class="badge badge-blue">Answer by ${esc(r.answer_by.slice(0, 16))}</span>
+            <span class="badge badge-blue">Answer by ${esc(String(r.answer_by).slice(0, 16))}</span>
           </div>
           <form class="supplier-quote-form grid-3" data-rfq="${esc(r.rfq_no)}" style="margin-top:0.85rem">
             <div class="field-group"><label>Unit price (₹, excl GST)</label><input type="number" name="unit_price" required></div>
@@ -28,14 +25,12 @@ export function renderBusinessView(state) {
         </div>
       `).join('')}
     `;
-  }
-
-  const tab = state.businessTab || 'requests';
-  let content = '';
-
-  if (tab === 'requests') {
-    const rfqs = state.rfqs || [];
-    content = `
+    }
+    const tab = state.businessTab || 'requests';
+    let content = '';
+    if (tab === 'requests') {
+        const rfqs = state.rfqs || [];
+        content = `
       <h2 style="margin-top:0">Business Requests (RFQs)</h2>
       ${rfqs.map((r) => `
         <div class="card row-between">
@@ -47,17 +42,18 @@ export function renderBusinessView(state) {
         </div>
       `).join('')}
     `;
-  } else if (tab === 'compare') {
-    const comp = state.selectedRfqComparison;
-    if (!comp) {
-      content = `<div class="card muted">Select an RFQ from Requests to compare quotations.</div>`;
-    } else {
-      const quotes = comp.quotes || [];
-      const minLanded = quotes.length ? Math.min(...quotes.map((q) => q.landed_cost)) : 0;
-      const minDays = quotes.length ? Math.min(...quotes.map((q) => q.days)) : 0;
-      const maxScore = quotes.length ? Math.max(...quotes.map((q) => q.points)) : 0;
-
-      content = `
+    }
+    else if (tab === 'compare') {
+        const comp = state.selectedRfqComparison;
+        if (!comp) {
+            content = `<div class="card muted">Select an RFQ from Requests to compare quotations.</div>`;
+        }
+        else {
+            const quotes = comp.quotes || [];
+            const minLanded = quotes.length ? Math.min(...quotes.map((q) => q.landed_cost)) : 0;
+            const minDays = quotes.length ? Math.min(...quotes.map((q) => q.days)) : 0;
+            const maxScore = quotes.length ? Math.max(...quotes.map((q) => q.points)) : 0;
+            content = `
         <div class="row-between" style="margin-bottom:0.75rem">
           <h2 style="margin:0">${esc(comp.title)} (${comp.quantity} units)</h2>
           <span class="badge badge-blue">Required within ${comp.required_days} days</span>
@@ -111,10 +107,11 @@ export function renderBusinessView(state) {
           </div>
         ` : ''}
       `;
+        }
     }
-  } else if (tab === 'approvals') {
-    const apps = state.approvals || [];
-    content = `
+    else if (tab === 'approvals') {
+        const apps = state.approvals || [];
+        content = `
       <h2 style="margin-top:0">Company Purchase Approvals</h2>
       ${apps.length === 0 ? `<div class="card muted">No purchase is waiting.</div>` : apps.map((a) => `
         <div class="card">
@@ -143,9 +140,10 @@ export function renderBusinessView(state) {
         </div>
       `).join('')}
     `;
-  } else if (tab === 'pos') {
-    const pos = state.purchaseOrders || [];
-    content = `
+    }
+    else if (tab === 'pos') {
+        const pos = state.purchaseOrders || [];
+        content = `
       <h2 style="margin-top:0">Purchase Orders &amp; Three-Way Match</h2>
       ${pos.length === 0 ? `<div class="card muted">No purchase orders yet.</div>` : pos.map((po) => `
         <div class="card">
@@ -159,9 +157,8 @@ export function renderBusinessView(state) {
         </div>
       `).join('')}
     `;
-  }
-
-  return `
+    }
+    return `
     <div class="portal-shell">
       <aside class="sidebar">
         <button class="b-tab-btn ${tab === 'requests' ? 'active' : ''}" data-btab="requests">Requests</button>

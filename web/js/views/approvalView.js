@@ -1,12 +1,10 @@
 import { esc, formatINR } from '../models/store.js';
-
 export function renderApprovalView(state) {
-  const q = state.activeQuote;
-  if (!q) {
-    return `<div class="card muted">Confirming price and stock with the seller...</div>`;
-  }
-
-  return `
+    const q = state.activeQuote;
+    if (!q) {
+        return `<div class="card muted">Confirming price and stock with the seller...</div>`;
+    }
+    return `
     <div class="card">
       ${q.agent_name ? `<div class="muted">Prepared by your agent ${esc(q.agent_name)}</div>` : `<div class="muted">Quote ${esc(q.quote_id)}</div>`}
       <h2 style="margin:0.35rem 0 1rem">Do you want to buy this?</h2>

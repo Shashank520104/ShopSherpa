@@ -1,14 +1,12 @@
 import { esc } from '../models/store.js';
-
 export function renderShell(state, bodyHtml, calmMode = false) {
-  const userLabel = state.user ? `${esc(state.user.name)} (${esc(state.organization?.name || '')})` : 'Guest';
-  const roles = state.user?.roles || [];
-  const isMerchant = roles.includes('merchant_owner') || roles.includes('catalogue_manager') || roles.includes('supplier_user');
-  const isBusiness = roles.includes('business_requester') || roles.includes('purchase_approver');
-  const isOps = roles.includes('platform_operator');
-
-  if (calmMode) {
-    return `
+    const userLabel = state.user ? `${esc(state.user.name)} (${esc(state.organization?.name || '')})` : 'Guest';
+    const roles = state.user?.roles || [];
+    const isMerchant = roles.includes('merchant_owner') || roles.includes('catalogue_manager') || roles.includes('supplier_user');
+    const isBusiness = roles.includes('business_requester') || roles.includes('purchase_approver');
+    const isOps = roles.includes('platform_operator');
+    if (calmMode) {
+        return `
       <header class="topbar">
         <div class="brand" data-nav="/search">
           <span class="brand-mark">S</span>
@@ -22,9 +20,8 @@ export function renderShell(state, bodyHtml, calmMode = false) {
         ${bodyHtml}
       </main>
     `;
-  }
-
-  return `
+    }
+    return `
     <header class="topbar">
       <div class="brand" data-nav="/search">
         <span class="brand-mark">S</span>
@@ -33,8 +30,8 @@ export function renderShell(state, bodyHtml, calmMode = false) {
       <div class="row-gap">
         <span class="muted" style="color:#D6D3D1">${userLabel}</span>
         ${state.user
-          ? `<button class="btn btn-sm" id="btn-logout">Sign out</button>`
-          : `<button class="btn btn-sm btn-primary" data-nav="/login">Sign in</button>`}
+        ? `<button class="btn btn-sm" id="btn-logout">Sign out</button>`
+        : `<button class="btn btn-sm btn-primary" data-nav="/login">Sign in</button>`}
       </div>
     </header>
     <nav class="nav-strip">
@@ -52,9 +49,8 @@ export function renderShell(state, bodyHtml, calmMode = false) {
     </main>
   `;
 }
-
 export function renderLoginModal(demoAccounts = []) {
-  return `
+    return `
     <div class="container-calm">
       <div class="card">
         <h2 style="margin-top:0">Sign in to ShopSherpa</h2>

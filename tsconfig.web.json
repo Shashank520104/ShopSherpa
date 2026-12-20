@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "rootDir": "web/ts",
+    "outDir": "web/js",
+    "strict": true,
+    "removeComments": true,
+    "skipLibCheck": true
+  },
+  "include": ["web/ts/**/*.ts"]
+}

@@ -1,21 +1,21 @@
 import { esc, formatINR } from '../models/store.js';
-
 export function renderSearchView(state) {
-  const res = state.searchResult;
-  const u = res?.understood || {};
-  const chips = [];
-  if (u.category) chips.push({ key: 'category', label: u.category.replace(/_/g, ' ') });
-  for (const a of u.attributes || []) {
-    chips.push({ key: `attr:${a.name}`, label: `${a.value} W` });
-  }
-  if (u.max_landed_cost) chips.push({ key: 'max_landed_cost', label: `up to ${formatINR(u.max_landed_cost)} incl. delivery` });
-  if (u.deliver_by) chips.push({ key: 'deliver_by', label: `by ${u.deliver_by}` });
-
-  const offers = res?.offers || [];
-  const leftOut = res?.left_out || [];
-  const compared = offers.filter((o) => state.compareIds.includes(o.offer_id));
-
-  return `
+    const res = state.searchResult;
+    const u = res?.understood || {};
+    const chips = [];
+    if (u.category)
+        chips.push({ key: 'category', label: String(u.category).replace(/_/g, ' ') });
+    for (const a of u.attributes || []) {
+        chips.push({ key: `attr:${a.name}`, label: `${a.value} W` });
+    }
+    if (u.max_landed_cost)
+        chips.push({ key: 'max_landed_cost', label: `up to ${formatINR(u.max_landed_cost)} incl. delivery` });
+    if (u.deliver_by)
+        chips.push({ key: 'deliver_by', label: `by ${u.deliver_by}` });
+    const offers = res?.offers || [];
+    const leftOut = res?.left_out || [];
+    const compared = offers.filter((o) => state.compareIds.includes(o.offer_id));
+    return `
     <section class="search-hero">
       <form class="search-form" id="search-form">
         <input class="search-input" id="search-query-input" type="text" value="${esc(state.searchQuery)}" placeholder="Describe what you need, e.g. 750 watt mixer grinder under 4000 by Saturday">
@@ -42,22 +42,21 @@ export function renderSearchView(state) {
         <h3 style="margin-top:0">No offers match all your filters</h3>
         <p class="muted">
           ${leftOut.length > 0
-            ? `Without the date or price limit there ${leftOut.length === 1 ? 'is 1 offer' : `are ${leftOut.length} offers`}.`
-            : res.lowest_real_price
-              ? `The lowest real price available is ${formatINR(res.lowest_real_price)}.`
-              : 'Try removing a filter chip above.'}
+        ? `Without the date or price limit there ${leftOut.length === 1 ? 'is 1 offer' : `are ${leftOut.length} offers`}.`
+        : res.lowest_real_price
+            ? `The lowest real price available is ${formatINR(res.lowest_real_price)}.`
+            : 'Try removing a filter chip above.'}
         </p>
       </div>
     ` : ''}
 
     ${offers.map((o, idx) => {
-      const freshBadge = o.freshness_tier === 'fresh'
-        ? `<span class="badge badge-green">Stock confirmed ${o.stock_age_min}m ago</span>`
-        : o.freshness_tier === 'getting_old'
-          ? `<span class="badge badge-amber">Stock to be confirmed</span>`
-          : `<span class="badge badge-amber">Stock is ${Math.max(1, Math.round(o.stock_age_min / 1440))} days old</span>`;
-
-      return `
+        const freshBadge = o.freshness_tier === 'fresh'
+            ? `<span class="badge badge-green">Stock confirmed ${o.stock_age_min}m ago</span>`
+            : o.freshness_tier === 'getting_old'
+                ? `<span class="badge badge-amber">Stock to be confirmed</span>`
+                : `<span class="badge badge-amber">Stock is ${Math.max(1, Math.round(o.stock_age_min / 1440))} days old</span>`;
+        return `
         <article class="card offer-card">
           <div class="offer-thumb">${esc(o.variant_label || o.title)}</div>
           <div>
@@ -116,7 +115,7 @@ export function renderSearchView(state) {
             <tr><td>Landed cost</td>${compared.map((c) => `<td><strong>${formatINR(c.landed_cost)}</strong></td>`).join('')}</tr>
             <tr><td>Delivery</td>${compared.map((c) => `<td>${c.delivery === 0 ? 'Free' : formatINR(c.delivery)}</td>`).join('')}</tr>
             <tr><td>Arrives</td>${compared.map((c) => `<td>${esc(c.arrives)}</td>`).join('')}</tr>
-            <tr><td>Freshness</td>${compared.map((c) => `<td>${esc(c.freshness_tier.replace(/_/g, ' '))}</td>`).join('')}</tr>
+            <tr><td>Freshness</td>${compared.map((c) => `<td>${esc(String(c.freshness_tier).replace(/_/g, ' '))}</td>`).join('')}</tr>
             <tr><td>Score</td>${compared.map((c) => `<td>${c.score}</td>`).join('')}</tr>
           </tbody>
         </table>
@@ -124,11 +123,11 @@ export function renderSearchView(state) {
     ` : ''}
   `;
 }
-
 export function renderProductView(state) {
-  const p = state.activeProduct;
-  if (!p) return `<div class="card muted">Loading product...</div>`;
-  return `
+    const p = state.activeProduct;
+    if (!p)
+        return `<div class="card muted">Loading product...</div>`;
+    return `
     <div style="margin-bottom:0.75rem">
       <button class="btn btn-sm" data-nav="/search">Back to results</button>
     </div>
