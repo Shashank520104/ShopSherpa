@@ -48,3 +48,18 @@ ShopSherpa is built as an **11-service Microservice Architecture** where every s
 - **Business Requester:** `imtiaz@trimurti.in` (Trimurti Warehousing)
 - **Purchase Approver:** `shalini@trimurti.in` (Trimurti Warehousing)
 - **Platform Operator:** `rohini@shopsherpa.in` (ShopSherpa Operations)
+
+## Known Limitations
+
+- **Database Engine:** Uses embedded `node:sqlite` (`WAL` mode + `BEGIN IMMEDIATE` locks) for zero-setup local demonstration instead of a managed PostgreSQL instance with Row-Level Security (`docker-compose.yml` is provided for containerized PostgreSQL setup).
+- **External Adapters:** Payment partner webhooks (`HMAC-SHA256` signed) and delivery carrier tracking events are simulated locally; no real money or courier dispatches occur.
+- **Feed Formats:** CSV, JSON, and API stock batch feeds are parsed natively; binary `.xlsx` spreadsheet uploads require an external Excel parser if added in production.
+- **AI Gateway Fallback:** When local Ollama (`qwen3.5:4b`) is not running or times out, natural-language search automatically falls back to deterministic pattern + word search.
+
+## Architecture Decision Note
+
+- **What Changed:** Implemented 11 independent TypeScript microservices following MVC (`models/`, `views/`, `controllers/`, `routes/`) communicating over HTTP/JSON via `api-gateway`, with Node 24 native type-stripping and `tsc` strict checking.
+- **Why:** Isolates external agent traffic (`agent-gateway-service`), keeps pricing and stock reservations in a single source of truth (`pricing-service`), and keeps AI prompt handling isolated (`ai-gateway-service`).
+- **Alternatives Considered:** A single-process modular monolith; microservices were chosen for clear service boundaries while preserving a single-command startup (`npm start`).
+- **Verification:** Verified with `npm run typecheck`, `npm run lint:comments`, and all 23 PRD acceptance tests (`T-01` through `T-23`) in `tests/prd-acceptance.test.ts`.
+

@@ -117,6 +117,14 @@ export function searchOffers(params: {
     WHERE o.status = 'active' AND m.status = 'active' AND p.status = 'active'
   `).all() as Record<string, any>[];
 
+  const allAttrs = db.prepare(`SELECT * FROM product_attribute`).all() as Record<string, any>[];
+  const attrsByProduct = new Map<string, Record<string, any>[]>();
+  for (const a of allAttrs) {
+    const list = attrsByProduct.get(a.product_id) || [];
+    list.push(a);
+    attrsByProduct.set(a.product_id, list);
+  }
+
   const maxLandedPaise = filters.max_landed_cost ? toPaise(filters.max_landed_cost) : null;
   const deliverBy = filters.deliver_by || null;
   const wordTokens = String(queryText || '').toLowerCase().split(/\s+/).filter((t) => t.length > 2 && !['under', 'with', 'delivered', 'saturday', 'need', 'watt'].includes(t));
@@ -130,7 +138,7 @@ export function searchOffers(params: {
     if (fresh.tier === 'too_old') continue;
     if (filters.category && r.category_slug !== filters.category) continue;
 
-    const prodAttrs = db.prepare(`SELECT * FROM product_attribute WHERE product_id = ?`).all(r.product_id) as Record<string, any>[];
+    const prodAttrs = attrsByProduct.get(r.product_id) || [];
     let attrMatch = 1.0;
     let attrOk = true;
     let hasSuggestedMatch = false;
@@ -234,17 +242,21 @@ export function searchOffers(params: {
 
   scored.sort((a, b) => b.score - a.score || a.landed_cost - b.landed_cost);
 
-  const sessionId = crypto.randomUUID();
-  db.prepare(`
-    INSERT INTO search_session (id, query_text, filters_json, ranking_version, mode, created_at)
-    VALUES (?, ?, ?, 'rank-5', ?, ?)
-  `).run(sessionId, queryText || null, JSON.stringify(filters), mode || 'assistant', new Date().toISOString());
+  setImmediate(() => {
+    try {
+      const sessionId = crypto.randomUUID();
+      db.prepare(`
+        INSERT INTO search_session (id, query_text, filters_json, ranking_version, mode, created_at)
+        VALUES (?, ?, ?, 'rank-5', ?, ?)
+      `).run(sessionId, queryText || null, JSON.stringify(filters), mode || 'assistant', new Date().toISOString());
 
-  scored.forEach((o, idx) => {
-    db.prepare(`
-      INSERT INTO search_result (id, search_session_id, offer_id, position, score, score_parts_json)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `).run(crypto.randomUUID(), sessionId, o.offer_id, idx + 1, o.score, JSON.stringify(o.score_parts));
+      scored.forEach((o, idx) => {
+        db.prepare(`
+          INSERT INTO search_result (id, search_session_id, offer_id, position, score, score_parts_json)
+          VALUES (?, ?, ?, ?, ?, ?)
+        `).run(crypto.randomUUID(), sessionId, o.offer_id, idx + 1, o.score, JSON.stringify(o.score_parts));
+      });
+    } catch (_) {}
   });
 
   return {

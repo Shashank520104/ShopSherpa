@@ -64,7 +64,7 @@ async function callOllamaJson(task: string, prompt: string, organizationId: stri
   }
   const started = Date.now();
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 8000);
 
   try {
     const res = await fetch(`${OLLAMA_URL}/api/generate`, {
@@ -76,7 +76,8 @@ async function callOllamaJson(task: string, prompt: string, organizationId: stri
         prompt,
         format: 'json',
         stream: false,
-        options: { temperature: 0 }
+        think: false,
+        options: { temperature: 0, num_predict: 200 }
       })
     });
     if (!res.ok) {

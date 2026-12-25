@@ -57,6 +57,11 @@ button, input, select, textarea {
   display: flex;
   gap: 0.25rem;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-tab {

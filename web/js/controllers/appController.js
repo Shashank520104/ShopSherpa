@@ -109,7 +109,7 @@ async function runSearch(overrideFilters = null) {
     try {
         const body = overrideFilters
             ? { filters: overrideFilters, deliver_to: store.pinCode }
-            : { query: store.searchQuery, deliver_to: store.pinCode, today: '2026-12-15' };
+            : { query: store.searchQuery, deliver_to: store.pinCode, today: new Date().toISOString().slice(0, 10) };
         store.searchResult = await apiFetch('/api/v1/search', { method: 'POST', body });
     }
     catch (err) {

@@ -53,7 +53,7 @@ export function renderApprovalView(state: AppState): string {
       <div style="margin-bottom:1rem; font-size:0.9rem">
         <div>Arrives <strong>${esc(q.arrives)}</strong> at PIN ${esc(q.deliver_to)}</div>
         <div class="muted">${esc(q.return_rule || '7 days, unused')}. Damaged on arrival: seller pays.</div>
-        <div class="muted">Price held until ${esc(q.expires_at)}</div>
+        <div class="muted">Price held until ${esc(new Date(q.expires_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }))}</div>
       </div>
 
       <div class="field-group">

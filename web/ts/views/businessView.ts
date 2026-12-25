@@ -41,7 +41,7 @@ export function renderBusinessView(state: AppState): string {
         <div class="card row-between">
           <div>
             <strong class="mono">${esc(r.rfq_no)}</strong> — ${esc(r.title)}
-            <div class="muted">${r.quantity} ${esc(r.unit)} · Required by ${esc(r.required_by)} · Status: ${esc(r.status)}</div>
+            <div class="muted">${r.quantity} ${esc(r.unit)} · Required by ${esc(String(r.required_by).slice(0, 10))} · Status: ${esc(r.status)}</div>
           </div>
           <button class="btn btn-primary btn-sm open-compare-btn" data-rfq="${esc(r.rfq_no)}">Compare quotations</button>
         </div>

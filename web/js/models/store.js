@@ -3,7 +3,7 @@ export const store = {
     organization: null,
     route: '/search',
     pinCode: '411038',
-    searchQuery: '750 watt mixer grinder under 4000, delivered by Saturday',
+    searchQuery: '750 watt mixer grinder under 4000',
     searchResult: null,
     compareIds: [],
     activeProduct: null,
